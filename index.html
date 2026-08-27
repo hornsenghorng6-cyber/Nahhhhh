@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CineMax — Premium Cinema</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../style.css/ss.css">
+</head>
+
+<body>
+    <!-- =====================================================
+     PREMIUM PAYMENT MODAL
+===================================================== -->
+
+<div class="premium-overlay" id="premiumOverlay">
+
+  <div class="premium-modal">
+
+    <button
+      class="premium-close"
+      id="premiumClose"
+      aria-label="Close"
+    >
+      ×
+    </button>
+
+    <div class="premium-brand">
+      <div class="diamond">💎</div>
+
+      <div>
+        <strong>CINE</strong>
+        <strong>MAX</strong>
+        <span>PREMIUM</span>
+      </div>
+    </div>
+
+
+    <div class="premium-title">
+      <h2>Choose<br>Your Plan</h2>
+
+      <p>
+        Select a<br>
+        plan and<br>
+        pay<br>
+        securely.
+      </p>
+    </div>
+
+
+    <div class="plans">
+
+      <button
+        class="plan"
+        data-plan="Weekly"
+        data-price="4.99"
+        data-days="7 days"
+      >
+        <small>WEEKLY</small>
+        <strong>$4.99</strong>
+        <span>7 days</span>
+      </button>
+
+
+      <button
+        class="plan active"
+        data-plan="Monthly"
+        data-price="9.99"
+        data-days="30 days"
+      >
+        <small>MONTHLY</small>
+        <strong>$9.99</strong>
+        <span>30 days</span>
+      </button>
+
+
+      <button
+        class="plan"
+        data-plan="Yearly"
+        data-price="49.99"
+        data-days="365 days"
+      >
+        <small>YEARLY</small>
+        <strong>$49.99</strong>
+        <span>365 days</span>
+      </button>
+
+    </div>
+
+
+    <div class="payment-summary">
+
+      <div>
+        <span>Selected Plan</span>
+        <strong id="selectedPlan">
+          Monthly
+        </strong>
+      </div>
+
+      <div>
+        <span>Total</span>
+        <strong id="selectedPrice">
+          $9.99
+        </strong>
+      </div>
+
+    </div>
+
+
+    <button
+      class="pay-money"
+      id="payMoney"
+    >
+      💳 Pay Money
+    </button>
+
+
+    <div class="demo-payment">
+      🔒 Demo payment system
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     PAYMENT SUCCESS
+===================================================== -->
+
+<div
+  class="payment-success"
+  id="paymentSuccess"
+>
+
+  <div class="success-card">
+
+    <div class="success-icon">
+      ✓
+    </div>
+
+    <h2>Payment Successful!</h2>
+
+    <p>
+      Your CineMax Premium access
+      has been activated.
+    </p>
+
+    <button id="continueWatching">
+      🎬 Continue Watching
+    </button>
+
+  </div>
+
+</div>
+    
+
+<header class="navbar">
+
+  <a href="#home" class="logo">
+    <span class="logo-icon">▶️</span>
+    Cine<span>Max</span>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+
+    <a href="#home" class="nav-link active">
+      <span>⌂</span> Home
+    </a>
+
+    <a href="#movies" class="nav-link">
+      <span>🎬</span> Movies
+    </a>
+
+    <a href="#trending" class="nav-link">
+      <span>🔥</span> Trending
+    </a>
+
+    <a href="#genres" class="nav-link">
+      <span>✦</span> Genres
+    </a>
+
+    <a href="#premium" class="nav-link">
+      <span>💎</span> Premium
+    </a>
+
+  </nav>
+
+  <div class="nav-actions">
+
+    <button
+      class="search-btn"
+      id="openSearch"
+      aria-label="Search movies"
+    >
+      ⌕
+    </button>
+
+    <button
+      class="login-btn"
+      onclick="openPayment()"
+    >
+      💎 Premium
+    </button>
+
+    <button
+      class="menu-btn"
+      id="menuBtn"
+    >
+      ☰
+    </button>
+
+  </div>
+
+</header>
+
+
+<!-- SEARCH -->
+
+<div class="search-overlay" id="searchOverlay">
+
+  <div class="search-box">
+
+    <button
+      class="close-search"
+      id="closeSearch"
+    >
+      ×
+    </button>
+
+    <div class="search-icon">⌕</div>
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search movies..."
+    >
+
+    <div
+      class="search-results"
+      id="searchResults"
+    ></div>
+
+  </div>
+
+</div>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="hero-badge">
+      <span class="live-dot"></span>
+      #1 MOVIE OF THE WEEK
+    </div>
+
+    <h1>
+      AVATAR
+      <span>The Way of Water</span>
+    </h1>
+
+    <div class="hero-meta">
+      <span>2022</span>
+      <span>•</span>
+      <span>PG-13</span>
+      <span>•</span>
+      <span>3h 12m</span>
+      <span class="rating">★ 8.1</span>
+    </div>
+
+    <p>
+      Experience the breathtaking world of Pandora
+      like never before.
+    </p>
+
+    <div class="hero-buttons">
+
+      <button
+        class="primary-btn"
+        onclick="watchTrailer('Avatar: The Way of Water')"
+      >
+        ▶️ Watch Trailer
+      </button>
+
+      <button
+        class="secondary-btn"
+        onclick="openMovie(1)"
+      >
+        More Info
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="hero-gradient"></div>
+  <div class="hero-glow"></div>
+
+</section>
+
+
+<section class="content" id="movies">
+
+
+<!-- TRENDING -->
+
+<section class="movie-section" id="trending">
+
+  <div class="section-header">
+
+    <div>
+      <span class="section-label">
+        WHAT'S HOT
+      </span>
+
+      <h2>Trending Now</h2>
+
+      <p class="section-subtitle">
+        Movies everyone is watching right now.
+      </p>
+    </div>
+
+    <button
+      class="view-all"
+      id="trendingViewAll"
+    >
+      View All →
+    </button>
+
+  </div>
+
+  <div
+    class="movie-grid"
+    id="trendingGrid"
+  ></div>
+
+</section>
+
+
+<!-- NEW RELEASES -->
+
+<section class="movie-section">
+
+  <div class="section-header">
+
+    <div>
+      <span class="section-label">
+        JUST RELEASED
+      </span>
+
+      <h2>New Releases</h2>
+
+      <p class="section-subtitle">
+        Fresh movies added to CineMax.
+      </p>
+    </div>
+
+    <button
+      class="view-all"
+      id="newViewAll"
+    >
+      View All →
+    </button>
+
+  </div>
+
+  <div
+    class="movie-grid"
+    id="newGrid"
+  ></div>
+
+</section>
+
+
+<!-- PREMIUM -->
+
+<section
+  class="premium-section"
+  id="premium"
+>
+
+  <div class="premium-box">
+
+    <div class="premium-content">
+
+      <span class="section-label">
+        CINE MAX PREMIUM
+      </span>
+
+      <h2>
+        Watch More.
+        <span>Enjoy More.</span>
+      </h2>
+
+      <p>
+        Unlock premium movies, HD quality,
+        exclusive content and unlimited watching.
+      </p>
+
+      <div class="premium-features">
+
+        <div>✓ Premium Movies</div>
+        <div>✓ 4K Quality</div>
+        <div>✓ No Ads</div>
+        <div>✓ Unlimited Access</div>
+
+      </div>
+
+      <button
+        class="primary-btn"
+        onclick="openPayment()"
+      >
+        💳 Pay Money
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- GENRES -->
+
+<section
+  class="genres-section"
+  id="genres"
+>
+
+  <div class="section-header">
+
+    <div>
+
+      <span class="section-label">
+        EXPLORE
+      </span>
+
+      <h2>Browse Genres</h2>
+
+      <p class="section-subtitle">
+        Find your next favorite movie.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="genres">
+
+    <button
+      class="genre active"
+      data-genre="All"
+    >
+      All
+    </button>
+
+    <button
+      class="genre"
+      data-genre="Action"
+    >
+      ⚡ Action
+    </button>
+
+    <button
+      class="genre"
+      data-genre="Adventure"
+    >
+      🏔 Adventure
+    </button>
+
+    <button
+      class="genre"
+      data-genre="Comedy"
+    >
+      😂 Comedy
+    </button>
+
+    <button
+      class="genre"
+      data-genre="Drama"
+    >
+      🎭 Drama
+    </button>
+
+    <button
+      class="genre"
+      data-genre="Horror"
+    >
+      👻 Horror
+    </button>
+
+    <button
+      class="genre"
+      data-genre="Sci-Fi"
+    >
+      🚀 Sci-Fi
+    </button>
+
+    <button
+      class="genre"
+      data-genre="Animation"
+    >
+      🧸 Animation
+    </button>
+
+  </div>
+
+  <div
+    class="movie-grid"
+    id="genreGrid"
+  ></div>
+
+</section>
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     PREMIUM PAYMENT MODAL
+===================================================== -->
+
+<div class="modal" id="movieModal" aria-hidden="true">
+
+  <div class="modal-content">
+
+    <button
+      class="modal-close"
+      onclick="closeMovie()"
+      aria-label="Close movie"
+    >
+      ×
+    </button>
+
+    <div class="modal-poster-wrap">
+
+      <img
+        id="modalPoster"
+        src=""
+        alt="Movie poster"
+      >
+
+      <div class="modal-poster-overlay"></div>
+
+      <!-- LOCK -->
+      <div class="movie-lock" id="movieLock">
+        🔒
+      </div>
+
+    </div>
+
+    <div class="modal-info">
+
+      <span class="section-label">
+        PREMIUM MOVIE
+      </span>
+
+      <h2 id="modalTitle"></h2>
+
+      <div class="modal-meta">
+
+        <span id="modalYear"></span>
+
+        <span>•</span>
+
+        <span id="modalGenre"></span>
+
+        <span>•</span>
+
+        <span
+          class="rating"
+          id="modalRating"
+        ></span>
+
+      </div>
+
+      <p id="modalDescription"></p>
+
+      <!-- PAYMENT AREA -->
+
+      <div
+        class="payment-box"
+        id="paymentBox"
+      >
+
+        <div class="payment-icon">
+          🔐
+        </div>
+
+        <div class="payment-text">
+
+          <strong>
+            Premium Access Required
+          </strong>
+
+          <span>
+            Pay $2.99 to unlock this movie.
+          </span>
+
+        </div>
+
+        <button
+          class="pay-btn"
+          id="payBtn"
+        >
+          💳 Pay $2.99
+        </button>
+
+      </div>
+
+
+      <!-- UNLOCKED AREA -->
+
+      <div
+        class="unlocked-box"
+        id="unlockedBox"
+      >
+
+        <div class="unlocked-icon">
+          ✓
+        </div>
+
+        <div>
+          <strong>
+            Movie Unlocked
+          </strong>
+
+          <span>
+            You can watch this movie now.
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="modal-buttons">
+
+        <button
+          class="primary-btn"
+          id="modalTrailer"
+        >
+          ▶️ Watch Trailer
+        </button>
+
+        <button
+          class="secondary-btn"
+          id="myListBtn"
+        >
+          ＋ My List
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- PAYMENT MODAL -->
+
+<div
+  class="payment-modal"
+  id="paymentModal"
+>
+
+  <div class="payment-box">
+
+    <button
+      class="payment-close"
+      onclick="closePayment()"
+    >
+      ×
+    </button>
+
+    <div class="payment-icon">
+      💎
+    </div>
+
+    <span class="section-label">
+      CINE MAX PREMIUM
+    </span>
+
+    <h2>Choose Your Plan</h2>
+
+    <p class="payment-subtitle">
+      Select a plan and pay securely.
+    </p>
+
+
+    <div class="plans">
+
+      <div
+        class="plan"
+        onclick="selectPlan(this, 4.99, 'Weekly')"
+      >
+
+        <span>WEEKLY</span>
+
+        <strong>$4.99</strong>
+
+        <small>7 days</small>
+
+      </div>
+
+
+      <div
+        class="plan selected"
+        onclick="selectPlan(this, 9.99, 'Monthly')"
+      >
+
+        <span>MONTHLY</span>
+
+        <strong>$9.99</strong>
+
+        <small>30 days</small>
+
+      </div>
+
+
+      <div
+        class="plan"
+        onclick="selectPlan(this, 49.99, 'Yearly')"
+      >
+
+        <span>YEARLY</span>
+
+        <strong>$49.99</strong>
+
+        <small>365 days</small>
+
+      </div>
+
+    </div>
+
+
+    <div class="payment-summary">
+
+      <span>Selected Plan</span>
+
+      <strong id="selectedPlan">
+        Monthly
+      </strong>
+
+    </div>
+
+    <div class="payment-summary">
+
+      <span>Total</span>
+
+      <strong id="paymentAmount">
+        $9.99
+      </strong>
+
+    </div>
+
+
+    <button
+      class="pay-btn"
+      onclick="payMoney()"
+    >
+      💳 Pay Money
+    </button>
+
+
+    <p class="payment-note">
+      🔒 Demo payment system
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- SUCCESS MODAL -->
+
+<div
+  class="success-modal"
+  id="successModal"
+>
+
+  <div class="success-box">
+
+    <div class="success-icon">
+      ✓
+    </div>
+
+    <h2>Payment Successful!</h2>
+
+    <p>
+      Your Premium access has been activated.
+    </p>
+
+    <div class="success-details">
+
+      <span>Plan</span>
+      <strong id="successPlan">
+        Monthly
+      </strong>
+
+      <span>Amount</span>
+      <strong id="successAmount">
+        $9.99
+      </strong>
+
+    </div>
+
+    <button
+      class="primary-btn"
+      onclick="closeSuccess()"
+    >
+      🎬 Start Watching
+    </button>
+
+    <button
+      class="again-btn"
+      onclick="payAgain()"
+    >
+      🔄 Pay Again
+    </button>
+
+  </div>
+
+</div>
+
+
+<button
+  class="back-top"
+  id="backTop"
+>
+  ↑
+</button>
+
+
+<footer>
+
+  <div class="footer-logo">
+    <span class="logo-icon">▶️</span>
+    Cine<span>Max</span>
+  </div>
+
+  <p>
+    Your premium destination for movies,
+    trailers and entertainment.
+  </p>
+
+  <div class="footer-links">
+
+    <a href="#home">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#trending">Trending</a>
+    <a href="#genres">Genres</a>
+    <a href="#premium">Premium</a>
+
+  </div>
+
+  <p class="copyright">
+    © 2026 CineMax. All rights reserved.
+  </p>
+
+</footer>
+
+
+<script src="../javascrip.js/has.js"></script>
+
+</body>
+</html>
+
